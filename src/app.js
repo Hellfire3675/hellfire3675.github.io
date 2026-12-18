@@ -32,7 +32,7 @@
   const state = load(), bank = () => state.banks[state.active];
   const history = [[], [], [], []];
   const undoList = () => history[state.active];
-  let playing = false, current = -1, stroke = null, page = 0, frame, toastTimer;
+  let playing = false, current = -1, stroke = null, frame, toastTimer;
   const player = createPlayer(bank, showStep);
   const dialog = $('dialog'), groove = $('#groove'), sequence = $('#sequence');
 
@@ -137,6 +137,7 @@
       if (drag) set(drag.value + (drag.y - e.clientY) * (max - min) / 155);
     };
     input.onlostpointercapture = () => { drag = null; };
+    input.onpointercancel = () => { drag = null; };
     input.oninput = () => set(Number(input.value));
     input.ondblclick = () => set(defaultValue);
     return sync;
@@ -229,7 +230,7 @@
     e.preventDefault();
     const {voice, step} = e.target.dataset;
     remember();
-    stroke = { id: e.pointerId, active: !bank().rows[voice][step] };
+    stroke = { id: e.pointerId, active: !bank().rows[voice][step], voice, step: Number(step) };
     sequence.setPointerCapture(e.pointerId);
     paint(e.target, stroke.active);
     if (stroke.active && !playing && !bank().muted[voice]) preview(Number(voice));
@@ -237,7 +238,19 @@
   sequence.onpointermove = e => {
     if (stroke?.id !== e.pointerId) return;
     const pad = document.elementFromPoint(e.clientX, e.clientY)?.closest('.pad');
-    if (pad) paint(pad, stroke.active);
+    if (!pad) return;
+    const {voice, step} = pad.dataset;
+    // Fast drags can skip pads between consecutive pointer events.
+    if (voice === stroke.voice) {
+      const from = Math.min(stroke.step, Number(step));
+      const to = Math.max(stroke.step, Number(step));
+      if (from === to) return;
+      for (let i = from; i <= to; i++) paint(lanes[voice].pads[i], stroke.active);
+    } else {
+      paint(pad, stroke.active);
+    }
+    stroke.voice = voice;
+    stroke.step = Number(step);
   };
   sequence.onlostpointercapture = e => {
     if (stroke?.id === e.pointerId) { stroke = null; save(); }
@@ -299,14 +312,24 @@
   const pages = Array.from(document.querySelectorAll('.pages button'));
   pages.forEach((el, i) => {
     el.onclick = () => {
-      page = i;
-      sequence.classList.toggle('second', page === 1);
-      pages.forEach((btn, j) => press(btn, j === page));
+      sequence.classList.toggle('second', i === 1);
+      pages.forEach((btn, j) => press(btn, j === i));
     };
   });
 
   document.addEventListener('keydown', e => {
-    if (dialog.open || e.target === groove || e.altKey || e.repeat) return;
+    if (dialog.open || e.target === groove || e.altKey) return;
+    if (e.target.matches('.pad') && e.key.startsWith('Arrow')) {
+      e.preventDefault();
+      const { voice, step } = e.target.dataset;
+      const nextVoice = Number(voice) + (e.key === 'ArrowDown') - (e.key === 'ArrowUp');
+      const nextStep = Number(step) + (e.key === 'ArrowRight') - (e.key === 'ArrowLeft');
+      const next = lanes[nextVoice]?.pads[nextStep];
+      if (next && !next.getClientRects().length) pages[nextStep >> 3].click();
+      next?.focus();
+      return;
+    }
+    if (e.repeat) return;
     if (e.metaKey || e.ctrlKey) {
       if (e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
       return;

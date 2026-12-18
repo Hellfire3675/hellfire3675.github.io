@@ -146,6 +146,25 @@ dd, p { margin: 4px 0; font-size: 15px; line-height: 1.45; color: #555 }
 p { margin-top: 12px }
 #toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #17181a; color: white; border-radius: 24px; padding: 12px 22px; font-size: 14px; pointer-events: none; text-align: center }
 #toast:empty { display: none }
+@media (min-width: 811px) and (max-height: 990px) {
+  body { padding: clamp(14px, 2.7vh, 26px) 0 0 }
+  header { margin-bottom: clamp(14px, 2.6vh, 25px) }
+  .panel { min-height: 0; padding: 24px 0 19px }
+  .transport { padding: 18px 0 14px }
+  .machine { padding-bottom: 34px }
+  .pad { height: clamp(31px, calc(10vh - 43px), 47px) }
+  .channel button { height: min(4vh, 36px) }
+  footer { margin-top: 27px; padding-bottom: 10px }
+}
+@media (min-width: 811px) and (max-height: 800px) {
+  :root { --gap: 6px }
+  .panel { padding: 20px 0 14px }
+  .dial { width: 57px }
+  .display { height: 75px }
+  .transport { padding: 15px 0 10px }
+  .machine { padding-bottom: 28px }
+  footer { margin-top: 23px }
+}
 @media (max-width: 1000px) {
   :root { --channel: 126px; --gap: 5px }
   body { width: 95% }
