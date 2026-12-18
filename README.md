@@ -1,12 +1,14 @@
 # Beatpress BP-16
 
+**[Play Beatpress in your browser](https://hellfire3675.github.io/)** · [Developer guide](src/README.md)
+
 A browser drum machine for sketching a beat and taking it with you as a WAV loop. Eight synthesized voices, sixteen steps and four independent pattern banks run entirely on your device.
 
 ![Midnight Drive, the opening Beatpress pattern, shown as eight rows of sixteen steps at 112 BPM](docs/midnight-drive.svg)
 
 ## Make your first loop
 
-1. [Download the project](https://github.com/Hellfire3675/hellfire3675.github.io/archive/refs/heads/main.zip), extract it, and open **index.html** in a modern browser. No installation or internet connection is needed after download.
+1. [Open Beatpress](https://hellfire3675.github.io/). To play offline, [download the project](https://github.com/Hellfire3675/hellfire3675.github.io/archive/refs/heads/main.zip), extract it, and open **index.html** in a modern browser.
 2. Press **Play** to hear *Midnight Drive*. Each numbered column lasts one sixteenth note. Steps 01, 05, 09 and 13 mark the four beats.
 3. Try adding a kick on step 09 and a clap on step 05. Drag across a row to paint notes, or start on a lit pad to erase them.
 4. Raise **Swing** to 30% to hear alternate steps land later. Drag a knob up or down, or focus it and use the arrow keys. Double-click to reset.
