@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="description" content="Beatpress BP-16 is an eight-voice browser drum machine. Make beats, save four patterns locally and download your loops as WAV files.">
+  <title>Beatpress — BP-16 Drum Machine</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/patterns.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.4m0 3h.01"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6m-6-6h11a6 6 0 0 1 6 6v3"/></symbol>
+    <symbol id="erase" viewBox="0 0 24 24"><path d="M13 20H7l-5-5L14 3l8 8-9 9h9M7 10l10 9"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header>
+    <h1><img src="mark.svg" width="38" height="34" alt="">Beatpress</h1>
+    <button id="guide" aria-label="How to play"><svg><use href="#help"/></svg><span>How to play</span></button>
+    <button id="export"><svg><use href="#download"/></svg>Export WAV</button>
+  </header>
+  <main>
+    <section class="machine" aria-label="BP-16 drum machine">
+      <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+      <div class="panel">
+        <div class="model"><div>BP-16<b></b></div><small>Rhythm composer</small></div>
+        <div class="display">
+          <div class="preset">
+            <label for="groove">Pattern</label>
+            <div><strong id="pattern"></strong><svg><use href="#down"/></svg></div>
+            <select id="groove" title="Load a preset into this bank"></select>
+          </div>
+          <canvas id="scope" width="500" height="140" aria-label="Current beat waveform"></canvas>
+        </div>
+        <div id="knobs"></div>
+      </div>
+      <div class="transport">
+        <button id="toggle" class="key"><svg><use href="#play"/></svg><span>Play</span></button>
+        <button id="reset" class="key" title="Stop and rewind" aria-label="Stop and rewind"><svg><use href="#stop"/></svg></button>
+        <div class="banks" role="group" aria-label="Pattern bank"><small>Bank</small></div>
+        <div class="tools">
+          <button id="random" class="key" aria-label="Randomize" title="Randomize"><svg><use href="#dice"/></svg><span>Randomize</span></button>
+          <button id="clear" class="key" aria-label="Clear pattern" title="Clear pattern"><svg><use href="#erase"/></svg><span>Clear</span></button>
+          <button id="back" class="key" aria-label="Undo" title="Undo (Ctrl or Cmd + Z)" disabled><svg><use href="#undo"/></svg></button>
+        </div>
+      </div>
+      <div class="pages" aria-label="Visible steps">
+        <button aria-pressed="true">Steps 1–8</button><button aria-pressed="false">Steps 9–16</button>
+      </div>
+      <div id="sequence" role="group" aria-label="Step sequencer"></div>
+      <noscript>Enable JavaScript to play Beatpress.</noscript>
+    </section>
+    <footer>
+      <span id="save" role="status">Saved on this device</span>
+      <div><kbd>Space</kbd> Play / pause <kbd>1</kbd>–<kbd>8</kbd> Play sounds</div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="guide-title">
+    <button id="close-guide" aria-label="Close guide"><svg><use href="#close"/></svg></button>
+    <h2 id="guide-title">How to play</h2>
+    <p>Press <b>Play</b> to loop one bar. Each row is a drum. The four groups of four steps are the four beats.</p>
+    <dl>
+      <dt>Write a beat</dt><dd>Tap pads or drag across them to paint or erase notes. Tap a drum name to hear it. M mutes that row.</dd>
+      <dt>Shape the groove</dt><dd>Drag knobs up or down, or use the arrow keys. Double-click a knob to reset it. Swing delays every other step.</dd>
+      <dt>Try variations</dt><dd>A–D hold independent beats. The pattern menu replaces the current bank with a preset. Use Undo to bring back an edit.</dd>
+      <dt>Keep your work</dt><dd>Changes save in this browser when storage is available. Export WAV downloads one loop with your mutes and volume applied.</dd>
+      <dt>Keyboard</dt><dd>Space plays or pauses, 1–8 trigger the drums, and Ctrl or Cmd + Z undoes an edit. Use Tab and Enter to operate buttons.</dd>
+    </dl>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
